@@ -7,19 +7,19 @@
 
 # This should be temporary until the Flatpak packaging is
 # figured out.
+set -eou
 
-curl -L https://download.nextcloud.com/office/desktopeditors/Nextcloud-Office-DesktopEditors-latest-linux-x64.rpm \
-    > /tmp/Nextcloud-Office-DesktopEditors-latest-linux-x64.rpm
+tee /etc/yum.repos.d/nextcloud-office.repo > /dev/null << 'EOF'
+[nextcloud-office]
+name=Nextcloud Office
+baseurl=https://download.nextcloud.com/office/repo/rpm/stable/$basearch
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://download.nextcloud.com/office/repo/nextcloud-office.asc
+EOF
 
-# Install deps
-dnf install -y \
-    boost-filesystem \
-    dejavu-sans-fonts \
-    dejavu-sans-mono-fonts \
-    dejavu-serif-fonts \
-    libXScrnSaver \
-    liberation-narrow-fonts
 
-rpm -i /tmp/Nextcloud-Office-DesktopEditors-latest-linux-x64.rpm
+dnf install -y nextcloud-office-nextcloudoffice
 
-rm /tmp/Nextcloud-Office-DesktopEditors-latest-linux-x64.rpm
+rm /etc/yum.repos.d/nextcloud-office.repo
