@@ -19,6 +19,12 @@ repo_gpgcheck=1
 gpgkey=https://download.nextcloud.com/office/repo/nextcloud-office.asc
 EOF
 
+# Hackery to allow the RPM to install files in /opt
+mkdir -p /usr/lib/opt/nextcloud-office
+ln -s /usr/lib/opt/nextcloud-office /var/opt/nextcloud-office
+cat > /usr/lib/tmpfiles.d/999-nextcloud-office-in-opt.conf << EOF
+L+?  "/var/opt/nextcloud-office"  -  -  -  -  /usr/lib/opt/nextcloud-office
+EOF
 
 dnf install -y nextcloud-office-nextcloudoffice
 
