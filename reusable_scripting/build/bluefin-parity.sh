@@ -30,7 +30,6 @@ rsync -av \
  /ctx/oci/common/shared/ /
 cp -r /ctx/oci/common/bluefin/usr/share/ublue-os/just/* /usr/share/ublue-os/just/
 cp -r /ctx/oci/common/bluefin/usr/share/backgrounds/* /usr/share/backgrounds
-cp /ctx/oci/common/bluefin/etc/dconf/db/distro.d/03-bluefin-ptyxis-palette /etc/dconf/db/distro.d
 cp -r /ctx/oci/tr-osforge/system_files/bluefin-parity/* / 
 shopt -u nullglob
 
